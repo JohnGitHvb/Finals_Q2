@@ -287,3 +287,89 @@ body { font-family: system-ui, sans-serif; }
   background: var(--bg);
   font-weight: 700;
 }
+
+/* -- Challenge A: Capacity Warning ------------------------------------ */
+.capacity-warning {
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 6px;
+  color: #856404;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* -- Challenge B: Chain Tampered Banner ------------------------------- */
+.chain-tampered-banner {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.5rem;
+  background: #dc3545;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 8px rgba(220,53,69,0.45);
+  animation: tampered-pulse 1.5s ease-in-out infinite;
+}
+
+.chain-tampered-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.chain-tampered-text {
+  line-height: 1.4;
+}
+
+@keyframes tampered-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.82; }
+}
+
+/* -- Challenge B: Tamper Demo Section --------------------------------- */
+.tamper-demo {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--danger);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tamper-demo-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--danger);
+  white-space: nowrap;
+}
+
+.tamper-demo-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.btn-tamper {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-tamper:hover:not(:disabled) { opacity: 0.85; }
+.btn-tamper:disabled { opacity: 0.55; cursor: not-allowed; }
+

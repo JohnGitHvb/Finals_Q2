@@ -8,12 +8,16 @@ interface Props {
 }
 
 export default function TodoItem({ todo }: Props) {
-  const { updateTodo, deleteTodo } = useTodos();
+  const { updateTodo, deleteTodo, firstActiveTodoId } = useTodos();
   const [editing, setEditing] = useState(false);
 
   const handleToggle = () => {
     updateTodo(todo.id, { title: todo.title, completed: !todo.completed });
   };
+
+  // Challenge A — FIFO: only the oldest incomplete task can be completed
+  const isFirstActive = todo.id === firstActiveTodoId;
+  const completeDisabled = !todo.completed && !isFirstActive;
 
   return (
     <>
@@ -23,7 +27,12 @@ export default function TodoItem({ todo }: Props) {
           {todo.completed ? "Done" : "Pending"}
         </span>
         <div className="todo-actions">
-          <button className="btn btn-sm btn-toggle" onClick={handleToggle}>
+          <button
+            className="btn btn-sm btn-toggle"
+            onClick={handleToggle}
+            disabled={completeDisabled}
+            title={completeDisabled ? "Complete tasks in order of creation" : undefined}
+          >
             {todo.completed ? "Undo" : "Complete"}
           </button>
           <button className="btn btn-sm btn-edit" onClick={() => setEditing(true)}>
